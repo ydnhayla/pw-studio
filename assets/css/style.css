@@ -476,6 +476,7 @@ td strong { color: var(--ink); }
   .hero { padding: 46px 0 20px; }
   .section { padding: 40px 0; }
   .tool-controls, .tool-output { padding: 18px 16px; }
+  .tool-section, .article h2, .section { scroll-margin-top: 96px; }
   .checks-2 { grid-template-columns: 1fr; }
   .checks-result ul { grid-template-columns: 1fr; }
   .hero-facts li { font-size: 12.5px; padding: 6px 13px; }
