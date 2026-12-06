@@ -286,9 +286,9 @@
     if (seconds < 31557600) return T.day.replace("{n}", Math.round(seconds / 86400));
     var years = seconds / 31557600;
     if (years > 1e9) return T.long;
-    if (years > 1e4) return Math.round(years / 1e4) + "만 년";
-    if (years > 100) return Math.round(years / 10) * 10 + "년";
-    return Math.round(years) + "년";
+    if (years > 1e4) return fmt(Math.round(years / 1e4)) + "만 년";
+    if (years > 100) return fmt(Math.round(years / 10) * 10) + "년";
+    return fmt(Math.round(years)) + "년";
   }
 
   function humanTimeEn(seconds) {
@@ -301,9 +301,8 @@
     var years = seconds / 31557600;
     if (years > 1e9) return T.long;
     if (years > 1e6) return T.year.replace("{n}", (Math.round(years / 1e5) / 10) + " million");
-    if (years > 1e4) return T.year.replace("{n}", Math.round(years / 1000) + ",000");
-    if (years > 100) return T.year.replace("{n}", Math.round(years / 10) * 10);
-    return T.year.replace("{n}", Math.round(years));
+    if (years > 100) return T.year.replace("{n}", fmt(Math.round(years / 10) * 10));
+    return T.year.replace("{n}", fmt(Math.round(years)));
   }
 
   function fmt(n) { return n.toLocaleString(LANG === "ko" ? "ko-KR" : "en-US"); }
