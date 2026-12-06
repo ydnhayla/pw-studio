@@ -84,6 +84,7 @@ code {
 /* ---------- header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 40;
+  background: var(--card);
   background: color-mix(in srgb, var(--card) 82%, transparent);
   backdrop-filter: saturate(160%) blur(14px);
   border-bottom: 1px solid var(--line);
@@ -154,7 +155,8 @@ code {
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 13px; font-weight: 700; letter-spacing: .02em;
   color: var(--brand); background: var(--brand-soft);
-  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
+  border: 1px solid var(--brand-soft);
+  border-color: color-mix(in srgb, var(--brand) 22%, transparent);
   padding: 7px 14px; border-radius: 999px; margin: 0 0 22px;
 }
 .hero h1 { font-size: clamp(25px, 6.4vw, 52px); font-weight: 800; letter-spacing: -.03em; margin-bottom: .42em; }
@@ -211,7 +213,7 @@ code {
 .tool-tab.is-active { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(16, 26, 60, .12); }
 .tool-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); }
 .tool-controls { padding: 24px; border-right: 1px solid var(--line); }
-.tool-output { padding: 24px; background: color-mix(in srgb, var(--bg-soft) 55%, var(--card)); }
+.tool-output { padding: 24px; background: var(--bg-soft); background: color-mix(in srgb, var(--bg-soft) 55%, var(--card)); }
 
 .field { margin: 0 0 20px; padding: 0; border: 0; }
 .field:last-of-type { margin-bottom: 16px; }
@@ -325,7 +327,7 @@ select:focus, .text-input:focus { outline: 2px solid var(--brand); outline-offse
 .ck { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted); }
 .ck-icon { width: 16px; height: 16px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; background: var(--bg-soft); color: var(--muted); }
 .ck.ok .ck-icon { background: var(--ok-soft); color: var(--ok); }
-.ck.no .ck-icon { background: color-mix(in srgb, var(--bad) 12%, transparent); color: var(--bad); }
+.ck.no .ck-icon { background: transparent; background: color-mix(in srgb, var(--bad) 12%, transparent); color: var(--bad); }
 .ck.no { color: var(--ink-2); }
 
 .tool-foot { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--muted); margin: 14px 6px 0; }
@@ -420,7 +422,9 @@ td strong { color: var(--ink); }
 .toc a:hover { color: var(--brand); text-decoration: underline; }
 
 .keybox {
-  border: 1px solid color-mix(in srgb, var(--brand) 25%, var(--line));
+  border: 1px solid var(--line-strong);
+  border-color: color-mix(in srgb, var(--brand) 25%, var(--line));
+  background: var(--brand-soft);
   background: color-mix(in srgb, var(--brand-soft) 60%, var(--card));
   border-radius: 16px; padding: 18px 20px; margin: 26px 0;
 }
