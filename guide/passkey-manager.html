@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>패스키·비밀번호 관리자 활용 팁 — 로그인을 더 안전하게 | 비밀번호 스튜디오</title>
+<meta name="description" content="패스키(WebAuthn)의 원리와 설정·백업 방법, 비밀번호 관리자 선택 기준, 2단계 인증과 복구 코드 관리까지 실용적으로 정리했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ydnhayla.github.io/pw-studio/guide/passkey-manager.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="비밀번호 스튜디오">
+<meta property="og:title" content="패스키·비밀번호 관리자 활용 팁 — 로그인을 더 안전하게 | 비밀번호 스튜디오">
+<meta property="og:description" content="패스키(WebAuthn)의 원리와 설정·백업 방법, 비밀번호 관리자 선택 기준, 2단계 인증과 복구 코드 관리까지 실용적으로 정리했습니다.">
+<meta property="og:url" content="https://ydnhayla.github.io/pw-studio/guide/passkey-manager.html">
+<meta property="og:image" content="https://ydnhayla.github.io/pw-studio/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="패스키·비밀번호 관리자 활용 팁 — 로그인을 더 안전하게 | 비밀번호 스튜디오">
+<meta name="twitter:description" content="패스키(WebAuthn)의 원리와 설정·백업 방법, 비밀번호 관리자 선택 기준, 2단계 인증과 복구 코드 관리까지 실용적으로 정리했습니다.">
+<meta name="twitter:image" content="https://ydnhayla.github.io/pw-studio/assets/img/og.png">
+<meta name="theme-color" content="#1b2a5b">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css?v=cb0a1148">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "패스키·비밀번호 관리자 활용 팁 — 로그인을 더 안전하게", "description": "패스키(WebAuthn)의 원리와 설정·백업 방법, 비밀번호 관리자 선택 기준, 2단계 인증과 복구 코드 관리까지 실용적으로 정리했습니다.", "inLanguage": "ko", "url": "https://ydnhayla.github.io/pw-studio/guide/passkey-manager.html", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "비밀번호 스튜디오", "url": "https://ydnhayla.github.io/pw-studio/"}, "publisher": {"@type": "Organization", "name": "비밀번호 스튜디오", "url": "https://ydnhayla.github.io/pw-studio/"}, "mainEntityOfPage": "https://ydnhayla.github.io/pw-studio/guide/passkey-manager.html"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "생성기", "item": "https://ydnhayla.github.io/pw-studio/index.html"}, {"@type": "ListItem", "position": 2, "name": "보안 가이드", "item": "https://ydnhayla.github.io/pw-studio/guide/index.html"}, {"@type": "ListItem", "position": 3, "name": "패스키·비밀번호 관리자 활용 팁", "item": "https://ydnhayla.github.io/pw-studio/guide/passkey-manager.html"}]}]</script>
+</head>
+<body class="page-passkey">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="비밀번호 스튜디오">
+      <span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="13.5" width="27" height="16" rx="5" fill="url(#lg)"/><path d="M9.5 13V10.5a6.5 6.5 0 0 1 13 0V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="21" r="2.2" fill="#fff"/><path d="M16 22.6V26" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="2.5" y1="13.5" x2="29.5" y2="29.5" gradientUnits="userSpaceOnUse"><stop stop-color="#3f6bff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient></defs></svg></span>
+      <span class="brand-text"><strong>비밀번호 스튜디오</strong><small>조건별 비밀번호 생성기</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴"><a class="nav-link" href="../index.html">생성기</a><a class="nav-link is-active" href="index.html">보안 가이드</a><a class="nav-link" href="../about.html">소개</a><a class="nav-link" href="../privacy.html">개인정보</a></nav>
+    <a class="lang-switch" href="../en/guide/passkey-manager.html" hreflang="en" aria-label="View this page in English">EN</a>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">보안 가이드 · 다음 단계</p>
+    <h1>패스키와 비밀번호 관리자,<br>외우지 않는 로그인</h1>
+    <p class="lede">비밀번호를 더 잘 만드는 것보다, 비밀번호를 덜 쓰는 방법이 더 안전할 때가 많습니다. 패스키와 관리자를 현실적으로 활용하는 법.</p>
+    <p class="article-meta">읽는 시간 약 7분 · 최종 확인 2026-12-06</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap article">
+    <aside class="keybox"><p class="keybox-title">핵심 요약</p><ul><li>패스키는 <strong>공개키</strong> 방식이라 서버가 유출되어도 로그인에 쓸 값이 남지 않습니다.</li><li>피싱에 강하고, 외울 필요가 없습니다. 지원하는 사이트부터 하나씩 바꾸세요.</li><li>패스키를 써도 <strong>복구 수단 두 가지</strong>는 반드시 준비하세요.</li><li>패스키가 없는 사이트는 <strong>비밀번호 관리자 + 2단계 인증</strong>으로 관리하세요.</li></ul></aside>
+    <nav class="toc" aria-label="목차"><p class="toc-title">목차</p><ol><li><a href="#what">패스키란</a></li><li><a href="#benefit">왜 안전한가</a></li><li><a href="#setup">설정 방법</a></li><li><a href="#backup">백업과 복구</a></li><li><a href="#manager">관리자 선택 기준</a></li><li><a href="#twofactor">2단계 인증</a></li><li><a href="#migrate">오늘의 정리</a></li></ol></nav>
+
+    <h2 id="what">1. 패스키란 무엇인가</h2>
+    <p>패스키(passkey)는 비밀번호 대신 쓰는 로그인 방식입니다. 원리는 <strong>공개키 암호</strong>입니다. 가입할 때 기기가 키 쌍을 만들고, 공개키만 서비스에 보관합니다. 로그인할 때는 기기가 개인키로 서명하고, 서비스는 공개키로 검증합니다. 개인키는 기기 밖으로 나가지 않으므로, 서비스가 유출되어도 로그인에 쓸 수 있는 값이 남지 않습니다.</p>
+    <p>패스키는 <strong>FIDO2·WebAuthn</strong>이라는 공개 표준을 따릅니다. 아이폰의 iCloud 키체인, 안드로이드의 Google 비밀번호 관리자, Windows Hello, 별도 보안 키가 모두 이 표준으로 동작합니다.</p>
+
+    <h2 id="benefit">2. 왜 더 안전한가</h2>
+    <ul class="bullets">
+      <li><strong>피싱에 강합니다.</strong> 서비스 도메인과 묶여 있어, 가짜 사이트에서는 서명이 만들어지지 않습니다.</li>
+      <li><strong>유출되어도 재사용할 값이 없습니다.</strong> 서버에는 공개키만 있습니다.</li>
+      <li><strong>비밀번호를 외울 필요가 없습니다.</strong> 재사용과 약한 비밀번호의 근본 원인이 사라집니다.</li>
+      <li><strong>2단계 인증이 기본에 가깝습니다.</strong> 기기 잠금 해제(생체 인식·PIN)가 함께 요구됩니다.</li>
+    </ul>
+    <p>다만 패스키가 모든 곳에 있는 것은 아닙니다. 아직 비밀번호만 지원하는 사이트가 많으므로, 두 방식을 함께 쓰는 것이 현실적입니다.</p>
+
+    <h2 id="setup">3. 설정하는 방법</h2>
+    <ol class="steps-list">
+      <li>지원하는 서비스의 보안 설정에서 "패스키 추가"를 찾습니다. 보통 로그인 설정이나 보안 메뉴에 있습니다.</li>
+      <li>기기 잠금을 해제합니다(얼굴, 지문, PIN).</li>
+      <li>패스키를 저장할 위치를 고릅니다. iCloud 키체인, Google 비밀번호 관리자, 또는 하드웨어 보안 키.</li>
+      <li>같은 계정에 <strong>두 번째 기기</strong>의 패스키도 등록합니다. 하나를 잃어버려도 로그인할 수 있도록.</li>
+      <li>비밀번호는 삭제하지 말고 남겨 둡니다. 일부 서비스는 패스키 등록 후에도 비밀번호 로그인을 허용하며, 복구 수단으로 필요합니다.</li>
+    </ol>
+
+    <h2 id="backup">4. 잃어버렸을 때를 대비하기</h2>
+    <p>패스키는 동기화되는 경우가 많지만, 동기화되지 않는 하드웨어 키도 있습니다. 어떤 방식이든 <strong>복구 경로를 두 개 이상</strong> 준비하세요.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>상황</th><th>위험</th><th>대비</th></tr></thead><tbody><tr><td>휴대폰 분실</td><td>동기화된 패스키는 새 기기에서 복구 가능</td><td>클라우드 계정 2단계 인증과 복구 키 보관</td></tr><tr><td>기기 교체</td><td>이전 기기의 패스키가 사라질 수 있음</td><td>새 기기 등록 후 이전 기기 해제</td></tr><tr><td>클라우드 계정 잠김</td><td>동기화 패스키에 접근 불가</td><td>하드웨어 보안 키를 두 번째 수단으로</td></tr><tr><td>하드웨어 키 분실</td><td>해당 키로 로그인 불가</td><td>보조 키 1개를 별도 장소에 보관</td></tr></tbody></table></div>
+
+    <h2 id="manager">5. 비밀번호 관리자 고르는 기준</h2>
+    <p>패스키를 쓰지 않는 사이트는 여전히 비밀번호가 필요합니다. 이때 관리자는 선택이 아니라 필수에 가깝습니다.</p>
+    <ul class="bullets">
+      <li><strong>암호화 방식</strong> — 종단간 암호화(제로지식)인지 확인합니다. 운영자도 내용을 볼 수 없어야 합니다.</li>
+      <li><strong>복구 수단</strong> — 마스터 비밀번호를 잊었을 때 복구 키나 긴급 연락처 기능이 있는지.</li>
+      <li><strong>기기 간 동기화와 오프라인 사용</strong> — 휴대폰과 PC에서 함께 쓰고, 인터넷이 없을 때도 열리는지.</li>
+      <li><strong>2단계 인증 지원</strong> — 관리자 계정 자체에 2FA를 걸 수 있어야 합니다.</li>
+      <li><strong>내보내기</strong> — 다른 관리자로 옮길 수 있도록 표준 형식으로 내보내기가 되는지.</li>
+      <li><strong>가격과 신뢰</strong> — 무료 범위, 유료 가격, 보안 감사 이력, 운영 기간을 봅니다.</li>
+    </ul>
+    <p>대표적인 선택지로 Bitwarden, 1Password, KeePassXC, iCloud 키체인, Google 비밀번호 관리자가 있습니다. 이 사이트는 어떤 제품과도 제휴 관계가 없으며 특정 제품을 보증하지 않습니다. 직접 비교해 보세요.</p>
+
+    <h2 id="twofactor">6. 2단계 인증, 무엇을 고를까</h2>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>방식</th><th>보안</th><th>편의</th><th>주의</th></tr></thead><tbody><tr><td>패스키</td><td>매우 높음(피싱 저항)</td><td>높음</td><td>지원 사이트가 아직 제한적</td></tr><tr><td>보안 키(하드웨어)</td><td>매우 높음</td><td>보통</td><td>분실 대비 보조 키 필요</td></tr><tr><td>인증 앱(TOTP)</td><td>높음</td><td>보통</td><td>기기 시간 동기화, 백업 코드 필요</td></tr><tr><td>문자(SMS)</td><td>보통</td><td>높음</td><td>번호 탈취·SIM 스와핑에 취약</td></tr><tr><td>이메일 코드</td><td>낮음</td><td>높음</td><td>이메일이 뚫리면 함께 뚫림</td></tr></tbody></table></div>
+
+    <h2 id="migrate">7. 오늘 할 수 있는 정리</h2>
+    <ul class="checklist">
+      <li>이메일 계정에 패스키 또는 2단계 인증을 설정한다.</li>
+      <li>비밀번호 관리자를 하나 정해 설치한다.</li>
+      <li>중요 계정 5개의 비밀번호를 관리자에 저장하고, 서로 다른 값으로 바꾼다.</li>
+      <li>2단계 인증 복구 코드를 인쇄하거나 오프라인에 보관한다.</li>
+      <li>패스키를 등록한 계정에 두 번째 기기를 추가한다.</li>
+      <li>3개월 뒤 유출 확인 알림을 켜 둔다.</li>
+    </ul>
+    <p class="inline-cta"><a class="btn btn-primary" href="../index.html#tool">새 비밀번호 만들기 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+
+    
+<section class="article-section faq-inline">
+  <h2 id="passkey-faq">자주 묻는 질문</h2>
+  <div class="faq"><details class="faq-item"><summary>패스키를 쓰면 비밀번호는 필요 없나요?</summary><div class="faq-a"><p>지원하는 사이트에서는 없어도 됩니다. 다만 등록·복구 과정에서 비밀번호가 필요한 경우가 많고, 아직 비밀번호만 쓰는 사이트도 많습니다. 비밀번호는 남겨 두되 관리자에 보관하세요.</p></div></details><details class="faq-item"><summary>패스키를 잃어버리면 계정을 잃나요?</summary><div class="faq-a"><p>대부분 서비스가 여러 기기 등록과 복구 수단을 제공합니다. 두 번째 기기와 복구 코드를 미리 준비하면 계정을 잃지 않습니다. 하드웨어 키는 보조 키를 별도 장소에 두세요.</p></div></details><details class="faq-item"><summary>무료 비밀번호 관리자도 안전한가요?</summary><div class="faq-a"><p>무료라고 해서 반드시 덜 안전한 것은 아닙니다. 다만 동기화 범위, 2단계 인증 지원, 내보내기 기능이 유료와 다를 수 있으니 확인하세요. 무엇을 쓰든 마스터 비밀번호는 길고 유일하게 만드세요.</p></div></details><details class="faq-item"><summary>관리자에 모든 비밀번호를 맡겨도 되나요?</summary><div class="faq-a"><p>마스터 비밀번호 하나가 뚫리면 전부 위험해지는 것은 사실입니다. 그래서 관리자 계정에 2단계 인증을 반드시 걸고, 마스터 비밀번호는 20자 이상으로 만들며, 복구 키를 오프라인에 보관하세요.</p></div></details></div>
+</section>
+    
+<section class="article-section">
+  <h2>이어서 읽기</h2>
+  <ul class="related-list"><li><a href="password-basics.html">안전한 비밀번호 기준 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="symbol-errors.html">사이트별 특수문자 오류 해결법 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+</section>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="13.5" width="27" height="16" rx="5" fill="url(#lg)"/><path d="M9.5 13V10.5a6.5 6.5 0 0 1 13 0V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="21" r="2.2" fill="#fff"/><path d="M16 22.6V26" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="2.5" y1="13.5" x2="29.5" y2="29.5" gradientUnits="userSpaceOnUse"><stop stop-color="#3f6bff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient></defs></svg></span>
+      <div>
+        <strong>비밀번호 스튜디오</strong>
+        <p>사이트마다 다른 비밀번호 규칙에 맞춰, 브라우저 안에서만 만드는 비밀번호 도구.</p>
+      </div>
+    </div>
+    <ul class="footer-links"><li><a href="../index.html">생성기</a></li><li><a href="index.html">보안 가이드</a></li><li><a href="../about.html">소개</a></li><li><a href="../privacy.html">개인정보</a></li></ul>
+    <p class="footer-note">© 2026 비밀번호 스튜디오 · 모든 문구와 아이콘은 직접 제작했습니다. 이 사이트는 법률·보안 자문이 아닌 일반 정보를 제공합니다.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=cb0a1148" defer></script>
+</body>
+</html>

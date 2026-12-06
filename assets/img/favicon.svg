@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Password Studio">
+  <defs>
+    <linearGradient id="g" x1="8" y1="24" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3f5bff"/>
+      <stop offset="1" stop-color="#7a4dff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#0e1730"/>
+  <rect x="10" y="29" width="44" height="26" rx="8" fill="url(#g)"/>
+  <path d="M21 29v-4.5a11 11 0 0 1 22 0V29" fill="none" stroke="#dfe5ff" stroke-width="4.4" stroke-linecap="round"/>
+  <circle cx="32" cy="41" r="3.4" fill="#fff"/>
+  <path d="M32 43.4V49" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

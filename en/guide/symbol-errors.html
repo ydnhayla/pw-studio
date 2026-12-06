@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixing Site-Specific Symbol Errors — Bank and Government Rules | Password Studio</title>
+<meta name="description" content="From &quot;invalid character&quot; errors to length caps and full-width characters: common rule sets by site type and a step-by-step fix.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ydnhayla.github.io/pw-studio/en/guide/symbol-errors.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Password Studio">
+<meta property="og:title" content="Fixing Site-Specific Symbol Errors — Bank and Government Rules | Password Studio">
+<meta property="og:description" content="From &quot;invalid character&quot; errors to length caps and full-width characters: common rule sets by site type and a step-by-step fix.">
+<meta property="og:url" content="https://ydnhayla.github.io/pw-studio/en/guide/symbol-errors.html">
+<meta property="og:image" content="https://ydnhayla.github.io/pw-studio/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fixing Site-Specific Symbol Errors — Bank and Government Rules | Password Studio">
+<meta name="twitter:description" content="From &quot;invalid character&quot; errors to length caps and full-width characters: common rule sets by site type and a step-by-step fix.">
+<meta name="twitter:image" content="https://ydnhayla.github.io/pw-studio/assets/img/og.png">
+<meta name="theme-color" content="#1b2a5b">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css?v=cb0a1148">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Fixing Site-Specific Symbol Errors — Bank and Government Rules", "description": "From \"invalid character\" errors to length caps and full-width characters: common rule sets by site type and a step-by-step fix.", "inLanguage": "en", "url": "https://ydnhayla.github.io/pw-studio/en/guide/symbol-errors.html", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "Password Studio", "url": "https://ydnhayla.github.io/pw-studio/"}, "publisher": {"@type": "Organization", "name": "Password Studio", "url": "https://ydnhayla.github.io/pw-studio/"}, "mainEntityOfPage": "https://ydnhayla.github.io/pw-studio/en/guide/symbol-errors.html"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Generator", "item": "https://ydnhayla.github.io/pw-studio/en/index.html"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ydnhayla.github.io/pw-studio/en/guide/index.html"}, {"@type": "ListItem", "position": 3, "name": "Fixing Site-Specific Symbol Errors", "item": "https://ydnhayla.github.io/pw-studio/en/guide/symbol-errors.html"}]}]</script>
+</head>
+<body class="page-symbols">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Password Studio">
+      <span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="13.5" width="27" height="16" rx="5" fill="url(#lg)"/><path d="M9.5 13V10.5a6.5 6.5 0 0 1 13 0V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="21" r="2.2" fill="#fff"/><path d="M16 22.6V26" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="2.5" y1="13.5" x2="29.5" y2="29.5" gradientUnits="userSpaceOnUse"><stop stop-color="#3f6bff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient></defs></svg></span>
+      <span class="brand-text"><strong>Password Studio</strong><small>Password generator</small></span>
+    </a>
+    <nav class="nav" aria-label="Main menu"><a class="nav-link" href="../index.html">Generator</a><a class="nav-link is-active" href="index.html">Guides</a><a class="nav-link" href="../about.html">About</a><a class="nav-link" href="../privacy.html">Privacy</a></nav>
+    <a class="lang-switch" href="../../guide/symbol-errors.html" hreflang="ko" aria-label="한국어로 보기">한국어</a>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">Security guide · Troubleshooting</p>
+    <h1>Site-specific symbol errors:<br>why they happen and how to fix them</h1>
+    <p class="lede">When a sign-up form rejects your symbols, the cause is almost always a restricted character set. Narrow it down and work through the fixes in order.</p>
+    <p class="article-meta">6 minute read · Last reviewed 2026-12-06</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap article">
+    <aside class="keybox"><p class="keybox-title">30-second summary</p><ul><li>Nine out of ten errors come down to <strong>allowed symbols</strong> and <strong>maximum length</strong>.</li><li>Korean sites often restrict symbols to <code>!@#$%^&amp;*</code>.</li><li>Full-width characters, spaces and Korean IME input are invisible causes.</li><li>If it still fails, turn on 2FA and use the longest password the site accepts.</li></ul></aside>
+    <nav class="toc" aria-label="목차"><p class="toc-title">목차</p><ol><li><a href="#why">Why it fails</a></li><li><a href="#by-site">Rules by site type</a></li><li><a href="#messages">Error messages</a></li><li><a href="#steps">Five steps</a></li><li><a href="#hidden">Hidden traps</a></li><li><a href="#preset">Using presets</a></li><li><a href="#safety">Staying safe</a></li></ol></nav>
+
+    <h2 id="why">1. Five reasons a password is rejected</h2>
+    <p>The red message next to the field is usually simple: one of the site's rules was broken.</p>
+    <ul class="bullets">
+      <li><strong>Symbols the site does not allow</strong> — many forms accept only a subset of symbols, which is especially common on Korean banking and government sites.</li>
+      <li><strong>A length cap</strong> — you met the minimum but exceeded the maximum. Plenty of sites allow only 8–16 characters.</li>
+      <li><strong>Composition requirements</strong> — a minimum count of letters, digits and symbols.</li>
+      <li><strong>Full-width or invisible characters</strong> — <code>＃</code>, <code>！</code>, spaces or line breaks entered on a phone look similar but are different characters.</li>
+      <li><strong>Sequence and repetition limits</strong> — rules banning <code>aaa</code>, <code>123</code>, or your own username inside the password.</li>
+    </ul>
+
+    <h2 id="by-site">2. Common rules by site type</h2>
+    <p>These are common patterns, not guarantees. The guidance on the sign-up form always wins.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Site type</th><th>Typical symbols</th><th>Typical length</th><th>Response</th></tr></thead><tbody><tr><td>Korean banks</td><td>!@#$%^&*</td><td>8–16</td><td>Bank preset, 12 chars</td></tr><tr><td>Government portals</td><td>!@#$%^&*</td><td>8–20</td><td>Bank preset</td></tr><tr><td>Cards, insurance</td><td>!@#$%^&* or none</td><td>8–16</td><td>Letters+digits or bank preset</td></tr><tr><td>Korean shops, communities</td><td>Most symbols</td><td>8–16</td><td>Default, 12 chars</td></tr><tr><td>Global services</td><td>Almost all</td><td>8–64</td><td>Default, 16 chars</td></tr><tr><td>Corporate AD</td><td>Some</td><td>8–14</td><td>Letters+digits+1 symbol</td></tr><tr><td>Games, forums</td><td>Limited</td><td>8–20</td><td>Letters+digits, 12</td></tr></tbody></table></div>
+
+    <h2 id="messages">3. What each error message means</h2>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Message (example)</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td>"Contains a character that cannot be used"</td><td>Symbol not allowed</td><td>Limit symbols to !@#$%^&*</td></tr><tr><td>"Must include at least one symbol"</td><td>No symbol present</td><td>Enable symbols and regenerate</td></tr><tr><td>"Enter 8–16 characters"</td><td>Too long or too short</td><td>Cap length at 16</td></tr><tr><td>"Sequential characters are not allowed"</td><td>Repeats like aaa, 123</td><td>Enable no-repeated-neighbours</td></tr><tr><td>"Cannot contain your username"</td><td>Username inside password</td><td>Generate without it</td></tr><tr><td>"Passwords do not match"</td><td>Confirmation or space issue</td><td>Check for leading/trailing spaces</td></tr></tbody></table></div>
+
+    <h2 id="steps">4. Five steps, in order</h2>
+    <ol class="steps-list">
+      <li><strong>Read the on-screen rule.</strong> Most forms state it: "8–16 characters, at least two of letters, digits, symbols".</li>
+      <li><strong>Try a shorter password first.</strong> More forms cap length than you would expect. Retry at 12 characters.</li>
+      <li><strong>Limit symbols to <code>!@#$%^&amp;*</code>.</strong> These eight are accepted almost everywhere in Korea.</li>
+      <li><strong>Drop ambiguous characters.</strong> <code>0 O o 1 I l |</code> cause both input errors and misreading.</li>
+      <li><strong>Check whether pasting is blocked.</strong> If it is, type it manually or use your browser's password manager.</li>
+    </ol>
+
+    <h2 id="hidden">5. Hidden traps</h2>
+    <ul class="bullets">
+      <li><strong>Korean IME</strong> — text typed while the Korean keyboard was active looks like letters but is a different character set. Clear the field and type with the English keyboard.</li>
+      <li><strong>Phone autocorrect</strong> — automatic capitalisation and smart punctuation (‘ ’ “ ”) sneak in. Turn autocorrect off.</li>
+      <li><strong>Leading or trailing spaces</strong> — copy and paste can carry a space. Check the end of the field with the cursor.</li>
+      <li><strong>Full-width versus half-width</strong> — symbols typed on a Japanese or Chinese keyboard differ from ASCII symbols.</li>
+      <li><strong>Mismatched confirmation</strong> — make sure both fields hold the same value, including letter case.</li>
+      <li><strong>Browser autofill</strong> — an old saved password may be filled automatically. Disable autofill and type the new one.</li>
+    </ul>
+
+    <h2 id="preset">6. Matching rules with a preset</h2>
+    <p>The presets on this site bundle the common rules described above.</p>
+    <ul class="bullets">
+      <li><strong>Bank / public</strong> — 12 characters, all four types, symbols limited to <code>!@#$%^&amp;*</code>, ambiguous characters excluded</li>
+      <li><strong>Letters + digits</strong> — for sites with no symbols at all</li>
+      <li><strong>16-character limit</strong> — capped at 16</li>
+      <li><strong>No ambiguous</strong> — removes <code>0 O o 1 I l |</code></li>
+      <li><strong>Admin, 20 characters</strong> — for internal systems without a cap</li>
+    </ul>
+    <p class="inline-cta">
+      <a class="btn btn-primary" href="../../index.html?preset=bank#tool">Open the bank / public preset <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-ghost" href="../../index.html?preset=alnum#tool">Open the letters + digits preset</a>
+    </p>
+
+    <h2 id="safety">7. Stay safe while fitting the rules</h2>
+    <p>Fitting a site's rules can shorten your password or shrink its symbol set. When that happens, <strong>use the maximum length allowed</strong> and turn on <strong>two-step verification</strong>. On a site capped at 8–10 characters, 2FA is effectively the only remaining defence.</p>
+    <p>Never reuse the previous password when you sign up again or reset it. The shorter the password, the more reuse costs you.</p>
+
+    
+<section class="article-section faq-inline">
+  <h2 id="symbols-faq">Frequently asked questions</h2>
+  <div class="faq"><details class="faq-item"><summary>What if a site allows no symbols at all?</summary><div class="faq-a"><p>Use the letters + digits preset at 12–16 characters, take the maximum length allowed, and enable two-step verification if the site offers it.</p></div></details><details class="faq-item"><summary>I enter the same password and it keeps failing.</summary><div class="faq-a"><p>Check for spaces from pasting, full-width characters, Korean IME input and phone autocapitalisation. Browser autofill can also be filling an old value.</p></div></details><details class="faq-item"><summary>Every site has different rules — how do I remember?</summary><div class="faq-a"><p>Do not remember rules; store the password per site in a password manager. Passwords generated here can be saved there too.</p></div></details><details class="faq-item"><summary>A site caps at 16 characters. Is that safe?</summary><div class="faq-a"><p>If it was generated randomly, yes. Just make sure it is unique so a breach of that site does not expose anything else.</p></div></details></div>
+</section>
+    
+<section class="article-section">
+  <h2>Read next</h2>
+  <ul class="related-list"><li><a href="password-basics.html">What makes a password safe <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="passkey-manager.html">Passkeys and password managers <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+</section>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="13.5" width="27" height="16" rx="5" fill="url(#lg)"/><path d="M9.5 13V10.5a6.5 6.5 0 0 1 13 0V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="21" r="2.2" fill="#fff"/><path d="M16 22.6V26" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="2.5" y1="13.5" x2="29.5" y2="29.5" gradientUnits="userSpaceOnUse"><stop stop-color="#3f6bff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient></defs></svg></span>
+      <div>
+        <strong>Password Studio</strong>
+        <p>A password tool that matches each site's rules and runs entirely in your browser.</p>
+      </div>
+    </div>
+    <ul class="footer-links"><li><a href="../index.html">Generator</a></li><li><a href="index.html">Guides</a></li><li><a href="../about.html">About</a></li><li><a href="../privacy.html">Privacy</a></li></ul>
+    <p class="footer-note">© 2026 Password Studio · All copy and icons are original. This site offers general information, not legal or security advice.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=cb0a1148" defer></script>
+</body>
+</html>

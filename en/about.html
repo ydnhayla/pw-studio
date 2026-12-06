@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Password Studio</title>
+<meta name="description" content="What Password Studio does, how passwords are generated, why nothing is sent to a server, and our editorial principles.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ydnhayla.github.io/pw-studio/en/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Password Studio">
+<meta property="og:title" content="About — Password Studio">
+<meta property="og:description" content="What Password Studio does, how passwords are generated, why nothing is sent to a server, and our editorial principles.">
+<meta property="og:url" content="https://ydnhayla.github.io/pw-studio/en/about.html">
+<meta property="og:image" content="https://ydnhayla.github.io/pw-studio/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About — Password Studio">
+<meta name="twitter:description" content="What Password Studio does, how passwords are generated, why nothing is sent to a server, and our editorial principles.">
+<meta name="twitter:image" content="https://ydnhayla.github.io/pw-studio/assets/img/og.png">
+<meta name="theme-color" content="#1b2a5b">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css?v=cb0a1148">
+</head>
+<body class="page-about">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Password Studio">
+      <span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="13.5" width="27" height="16" rx="5" fill="url(#lg)"/><path d="M9.5 13V10.5a6.5 6.5 0 0 1 13 0V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="21" r="2.2" fill="#fff"/><path d="M16 22.6V26" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="2.5" y1="13.5" x2="29.5" y2="29.5" gradientUnits="userSpaceOnUse"><stop stop-color="#3f6bff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient></defs></svg></span>
+      <span class="brand-text"><strong>Password Studio</strong><small>Password generator</small></span>
+    </a>
+    <nav class="nav" aria-label="Main menu"><a class="nav-link" href="index.html">Generator</a><a class="nav-link" href="guide/index.html">Guides</a><a class="nav-link is-active" href="about.html">About</a><a class="nav-link" href="privacy.html">Privacy</a></nav>
+    <a class="lang-switch" href="../about.html" hreflang="ko" aria-label="한국어로 보기">한국어</a>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">About</p>
+    <h1>A password tool you can<br>actually understand</h1>
+    <p class="lede">Password Studio builds passwords that fit each site's rules. Here is exactly what it does, how it works, and what it refuses to do.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap article">
+    <h2>What it does</h2>
+    <p>Every site has its own rules. Some accept only 8–16 characters, some recognise only <code>!@#$%^&amp;*</code> as symbols, and some confuse <code>0</code> with <code>O</code>. Rebuilding a password for each of them is tedious, so people end up reusing a familiar one. This tool exists to make that loop shorter.</p>
+    <ul class="bullets">
+      <li><strong>Rule-based randomness</strong> — 8 to 64 characters, any mix of upper/lower/digits/symbols, restricted symbol sets</li>
+      <li><strong>Practical presets</strong> — bank/public symbol set, letters + digits only, 16-character cap, ambiguous characters excluded</li>
+      <li><strong>Memorable alternatives</strong> — word passphrases and pronounceable syllable strings</li>
+      <li><strong>Strength and rule checks</strong> — entropy estimate, crack-time estimate, and whether your chosen rules are met</li>
+    </ul>
+
+    <h2>How it is built</h2>
+    <p>Every password comes from the browser's cryptographic random generator, <code>crypto.getRandomValues()</code>. We do not use <code>Math.random()</code>, which is predictable. Characters are chosen with rejection sampling so the modulo operation cannot bias the result; required characters are placed first, then shuffled with cryptographic randomness.</p>
+    <p>All of this happens on the visitor's device. The site is a set of static files with no server that receives passwords, and it uses neither cookies nor localStorage.</p>
+
+    <h2>What it does not do</h2>
+    <ul class="bullets">
+      <li>It never collects, stores or transmits a password. There is no server API.</li>
+      <li>There is no sign-up, login, contact form or payment.</li>
+      <li>Results are not tied to advertising or affiliate links, and we earn no affiliate commission.</li>
+      <li>We do not endorse specific security products. Services named in guides are examples only.</li>
+    </ul>
+
+    <h2>Editorial principles</h2>
+    <p>All explanatory text, tables, FAQs, SVG icons, the logo and the social image were written and drawn for this site. No text, image or screenshot from another site was copied, and no open-source code was reused. Facts follow public standards such as NIST SP 800-63B and each service's public guidance, but every sentence is our own. Check dates are shown in the documents.</p>
+    <p>Security changes quickly. This site offers general information, not legal or security advice. For critical systems, follow the organisation's official policy.</p>
+
+    <h2>Contact</h2>
+    <p>Report an error or suggest an improvement through the repository's issues. <a href="https://github.com/ydnhayla/pw-studio/issues" rel="noopener">github.com/ydnhayla/pw-studio/issues</a></p>
+
+    <p class="updated">Last reviewed: 2026-12-06</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="13.5" width="27" height="16" rx="5" fill="url(#lg)"/><path d="M9.5 13V10.5a6.5 6.5 0 0 1 13 0V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="21" r="2.2" fill="#fff"/><path d="M16 22.6V26" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="2.5" y1="13.5" x2="29.5" y2="29.5" gradientUnits="userSpaceOnUse"><stop stop-color="#3f6bff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient></defs></svg></span>
+      <div>
+        <strong>Password Studio</strong>
+        <p>A password tool that matches each site's rules and runs entirely in your browser.</p>
+      </div>
+    </div>
+    <ul class="footer-links"><li><a href="index.html">Generator</a></li><li><a href="guide/index.html">Guides</a></li><li><a href="about.html">About</a></li><li><a href="privacy.html">Privacy</a></li></ul>
+    <p class="footer-note">© 2026 Password Studio · All copy and icons are original. This site offers general information, not legal or security advice.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=cb0a1148" defer></script>
+</body>
+</html>

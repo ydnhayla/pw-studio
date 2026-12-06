@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Generator — Build a Password to Any Site's Rules | Password Studio</title>
+<meta name="description" content="Length 8–64, upper/lower/digits/symbols, bank-style symbol limits, ambiguous-character exclusion, and memorable passphrases. Free, and generated only inside your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ydnhayla.github.io/pw-studio/en/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Password Studio">
+<meta property="og:title" content="Password Generator — Build a Password to Any Site's Rules | Password Studio">
+<meta property="og:description" content="Length 8–64, upper/lower/digits/symbols, bank-style symbol limits, ambiguous-character exclusion, and memorable passphrases. Free, and generated only inside your browser.">
+<meta property="og:url" content="https://ydnhayla.github.io/pw-studio/en/index.html">
+<meta property="og:image" content="https://ydnhayla.github.io/pw-studio/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Password Generator — Build a Password to Any Site's Rules | Password Studio">
+<meta name="twitter:description" content="Length 8–64, upper/lower/digits/symbols, bank-style symbol limits, ambiguous-character exclusion, and memorable passphrases. Free, and generated only inside your browser.">
+<meta name="twitter:image" content="https://ydnhayla.github.io/pw-studio/assets/img/og.png">
+<meta name="theme-color" content="#1b2a5b">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css?v=cb0a1148">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Password Studio", "url": "https://ydnhayla.github.io/pw-studio/en/index.html", "description": "Length 8–64, upper/lower/digits/symbols, bank-style symbol limits, ambiguous-character exclusion, and memorable passphrases. Free, and generated only inside your browser.", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript and Web Crypto API", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Password length 8 to 64", "Upper, lower, digit and symbol selection", "Restricted symbol sets for bank and government sites", "Ambiguous character exclusion", "Word passphrases", "Entropy-based strength meter", "One-click copy"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is anything really sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Passwords are generated with the browser's built-in crypto.getRandomValues() only, and this site has no code that sends your input or results anywhere. It is a set of static files served by GitHub Pages. You can confirm no network request fires on generation in your browser's developer tools."}}, {"@type": "Question", "name": "Where are generated passwords stored?", "acceptedAnswer": {"@type": "Answer", "text": "Nowhere. The site uses no cookies and no localStorage, so results disappear when you reload. Save the ones you need in a password manager."}}, {"@type": "Question", "name": "How long should a password be?", "acceptedAnswer": {"@type": "Answer", "text": "Longer for more important accounts: 12+ characters for ordinary sites, 16+ for email, banking and cloud accounts, 20+ for admin accounts. Adding length helps far more than adding character types."}}, {"@type": "Question", "name": "A site rejects my symbols. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Sites restrict which symbols they accept. Many Korean banks and government sites allow only !@#$%^&*. Switch the allowed-symbol setting to the bank style and generate again."}}, {"@type": "Question", "name": "How do I make a bank or government password?", "acceptedAnswer": {"@type": "Answer", "text": "Press the Bank / public preset: 12 characters, upper/lower/digit/symbol, symbols limited to !@#$%^&*, ambiguous characters excluded. Rules differ by institution, so always follow the guidance shown on the sign-up page."}}, {"@type": "Question", "name": "Are passphrases safer than random strings?", "acceptedAnswer": {"@type": "Answer", "text": "At equal length, a random string has more entropy. But people struggle to memorize random strings and end up reusing them. A passphrase of four or more words is easy to remember yet strong, and six to eight words is very strong. Pick whichever fits the site's rules."}}, {"@type": "Question", "name": "Should I change my password regularly?", "acceptedAnswer": {"@type": "Answer", "text": "Forced periodic rotation of passwords with no sign of compromise is not recommended, and NIST guidance no longer advises it. Instead, check for breaches, change a password immediately if a breach is suspected, and use a different password for every account."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The layout adapts to small screens, and the copy button next to each result lets you paste it right away. You can also press and hold to copy manually."}}, {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Once the page has loaded, generation happens locally, so you can keep generating offline. Opening the page fresh still needs a connection."}}]}]</script>
+</head>
+<body class="page-index">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Password Studio">
+      <span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="13.5" width="27" height="16" rx="5" fill="url(#lg)"/><path d="M9.5 13V10.5a6.5 6.5 0 0 1 13 0V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="21" r="2.2" fill="#fff"/><path d="M16 22.6V26" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="2.5" y1="13.5" x2="29.5" y2="29.5" gradientUnits="userSpaceOnUse"><stop stop-color="#3f6bff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient></defs></svg></span>
+      <span class="brand-text"><strong>Password Studio</strong><small>Password generator</small></span>
+    </a>
+    <nav class="nav" aria-label="Main menu"><a class="nav-link is-active" href="index.html">Generator</a><a class="nav-link" href="guide/index.html">Guides</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="privacy.html">Privacy</a></nav>
+    <a class="lang-switch" href="../index.html" hreflang="ko" aria-label="한국어로 보기">한국어</a>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M12 2.8l7.5 3v6.4c0 4.6-3.1 7.9-7.5 9.2-4.4-1.3-7.5-4.6-7.5-9.2V5.8l7.5-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 12.2l2.4 2.4 4.4-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> 100% in-browser · nothing sent to a server</p>
+    <h1>Every site has its own rules.<br>Pick the conditions and go.</h1>
+    <p class="lede">Length from 8 to 64, any mix of letters, digits and symbols, bank-style symbol limits, ambiguous characters excluded, or a passphrase you can actually remember. Your passwords exist only in this browser.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="#tool">Generate a password</a>
+      <a class="btn btn-ghost btn-lg" href="../guide/index.html">Read the guides <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <ul class="hero-facts">
+      <li><strong>8–64</strong><span>characters</span></li>
+      <li><strong>crypto</strong><span>true randomness</span></li>
+      <li><strong>0</strong><span>stored on a server</span></li>
+    </ul>
+  </div>
+</section>
+<section class="section promises">
+  <div class="wrap"><ul class="promise-list"><li class="promise"><span class="promise-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15.6" r="1.5" fill="currentColor"/></svg></span><div><h3>No server calls</h3><p>All generation code runs in your browser. There is no path for a password to leave the page.</p></div></li><li class="promise"><span class="promise-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l8.5 8.5M16.5 16.5l2-2M14.5 14.5l2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><h3>Nothing stored</h3><p>No cookies, no database, no logs. Reload the page and the results are gone.</p></div></li><li class="promise"><span class="promise-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" fill="currentColor"/></svg></span><div><h3>Built for real rules</h3><p>If a site limits symbols or length, change the condition and match it in seconds.</p></div></li></ul></div>
+</section>
+
+
+<section class="tool-section" id="tool">
+  <div class="wrap">
+    <div class="tool-card">
+      <div class="tool-tabs" role="tablist" aria-label="Generation mode">
+        <button class="tool-tab is-active" role="tab" aria-selected="true" aria-controls="panel-random" id="tab-random" data-mode="random">Random password</button>
+        <button class="tool-tab" role="tab" aria-selected="false" aria-controls="panel-phrase" id="tab-phrase" data-mode="phrase">Memorable passphrase</button>
+        <button class="tool-tab" role="tab" aria-selected="false" aria-controls="panel-syllable" id="tab-syllable" data-mode="syllable">Pronounceable password</button>
+      </div>
+      <div class="tool-grid">
+        <div class="tool-controls">
+
+          <div id="panel-random" class="panel is-active" role="tabpanel" aria-labelledby="tab-random">
+            <div class="field">
+              <div class="field-head">
+                <label for="len">Password length</label>
+                <output id="len-out" for="len">16chars</output>
+              </div>
+              <input type="range" id="len" min="8" max="64" step="1" value="16">
+              <div class="range-scale"><span>8</span><span>32</span><span>64</span></div>
+            </div>
+
+            <fieldset class="field">
+              <legend>Characters to use</legend>
+              <div class="checks checks-2">
+                <label class="check"><input type="checkbox" id="use-upper" checked><span>Uppercase <code>A–Z</code></span></label>
+                <label class="check"><input type="checkbox" id="use-lower" checked><span>Lowercase <code>a–z</code></span></label>
+                <label class="check"><input type="checkbox" id="use-digit" checked><span>Digits <code>0–9</code></span></label>
+                <label class="check"><input type="checkbox" id="use-symbol" checked><span>Symbols</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="sym-preset">Allowed symbols</label>
+              <select id="sym-preset"><option value="full">All 32 ASCII symbols</option><option value="bank">Bank / government style — !@#$%^&amp;*</option><option value="common">Common 16 — !@#$%^&amp;*()-_=+</option><option value="custom">Custom set</option></select>
+              <input type="text" id="sym-custom" class="text-input" autocomplete="off" spellcheck="false" placeholder="Type the symbols you may use (e.g. !@#$%^&*)" hidden>
+              <p class="hint" id="sym-preview"></p>
+            </div>
+
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="require-each" checked><span>Include at least one of each selected type</span></label>
+              <label class="check"><input type="checkbox" id="no-ambiguous" checked><span>Exclude ambiguous characters <code>0 O o 1 I l |</code></span></label>
+              <label class="check"><input type="checkbox" id="no-repeat"><span>Avoid the same character twice in a row</span></label>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Quick presets</span>
+              <div class="chips"><button type="button" class="chip" data-preset="bank">Bank / public</button><button type="button" class="chip" data-preset="alnum">Letters + digits</button><button type="button" class="chip" data-preset="short16">16-char limit</button><button type="button" class="chip" data-preset="noambig">No ambiguous</button><button type="button" class="chip" data-preset="admin">Admin, 20 chars</button></div>
+            </div>
+          </div>
+
+          <div id="panel-phrase" class="panel" role="tabpanel" aria-labelledby="tab-phrase" hidden>
+            <div class="field">
+              <div class="field-head">
+                <label for="words">Words</label>
+                <output id="words-out" for="words">6words</output>
+              </div>
+              <input type="range" id="words" min="3" max="8" step="1" value="6">
+              <div class="range-scale"><span>3</span><span>5</span><span>8</span></div>
+            </div>
+            <div class="field">
+              <label for="sep">Word separator</label>
+              <select id="sep"><option value="dash">Hyphen (-)</option><option value="dot">Dot (.)</option><option value="underscore">Underscore (_)</option><option value="space">Space</option><option value="none">None</option><option value="digit">Separate with digits</option></select>
+            </div>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="phrase-cap" checked><span>Capitalize first letter</span></label>
+              <label class="check"><input type="checkbox" id="phrase-digit" checked><span>Add one digit</span></label>
+              <label class="check"><input type="checkbox" id="phrase-symbol"><span>Add one symbol</span></label>
+            </div>
+            <p class="hint">Short, common words in a random order. More words is much safer than one complicated string.</p>
+          </div>
+
+          <div id="panel-syllable" class="panel" role="tabpanel" aria-labelledby="tab-syllable" hidden>
+            <div class="field">
+              <div class="field-head">
+                <label for="syl">Syllables</label>
+                <output id="syl-out" for="syl">4syllables</output>
+              </div>
+              <input type="range" id="syl" min="3" max="7" step="1" value="4">
+              <div class="range-scale"><span>3</span><span>5</span><span>7</span></div>
+            </div>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="syl-cap" checked><span>Capitalize first letter</span></label>
+              <label class="check"><input type="checkbox" id="syl-digit" checked><span>Add one digit</span></label>
+              <label class="check"><input type="checkbox" id="syl-symbol"><span>Add one symbol</span></label>
+            </div>
+            <p class="hint">Consonant-vowel syllables that are easy to say and to read over the phone.</p>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="btn-generate">Generate passwords</button>
+          <p class="hint err" id="tool-error" role="alert" hidden></p>
+        </div>
+
+        <div class="tool-output">
+          <div class="output-head">
+            <div>
+              <h2>Your passwords</h2>
+              <p class="hint">Created in your browser only — never sent to a server.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-regen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M20 5v6h-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Regenerate</button>
+          </div>
+
+          <ul class="pw-list" id="pw-list" aria-live="polite"></ul>
+
+          <div class="strength" id="strength">
+            <div class="strength-top">
+              <span>Strength</span>
+              <strong id="strength-label">—</strong>
+            </div>
+            <div class="strength-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Strength"><span id="strength-fill"></span></div>
+            <p class="hint" id="strength-meta"></p>
+          </div>
+
+          <div class="checks-result">
+            <h3>Rule check</h3>
+            <ul id="check-list"></ul>
+          </div>
+
+          <button type="button" class="btn btn-ghost btn-block" id="btn-copy-all">Copy all five</button>
+        </div>
+      </div>
+    </div>
+    <p class="tool-foot"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.15" fill="currentColor"/></svg> Passwords never leave this screen. This site contains no code that sends your input to a server.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">Worth reading first</h2>
+    <div class="guide-grid">
+      <a class="guide-card" href="../guide/password-basics.html">
+        <span class="card-kicker">Set the baseline</span>
+        <h3>What makes a password safe</h3>
+        <p>Length, character mix and rotation, with the reasoning. A table shows how long each kind of account needs.</p>
+        <span class="card-link">Read <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="guide-card" href="../guide/symbol-errors.html">
+        <span class="card-kicker">Fix the error</span>
+        <h3>Fixing site-specific symbol errors</h3>
+        <p>Why &quot;invalid character&quot; errors happen, what to try in order for each site type, and presets you can apply.</p>
+        <span class="card-link">Read <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="guide-card" href="../guide/passkey-manager.html">
+        <span class="card-kicker">Go further</span>
+        <h3>Passkeys and password managers</h3>
+        <p>How to manage logins without memorizing passwords, and how to prepare recovery.</p>
+        <span class="card-link">Read <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a></div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <h2 class="section-title">How to use it</h2>
+    <ol class="steps"><li class="step"><span class="step-num">01</span><h3>Check the rules</h3><p>Note the length and symbol limits shown on the sign-up form.</p></li><li class="step"><span class="step-num">02</span><h3>Pick the conditions</h3><p>Choose length, character types, allowed symbols and ambiguous-character handling.</p></li><li class="step"><span class="step-num">03</span><h3>Copy and use</h3><p>Copy the candidate you like, paste it, and save it in your password manager.</p></li></ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <h2 class="section-title">Recommended length by account type</h2>
+    <div class="table-wrap">
+      <table class="rec-table">
+        <thead><tr><th>Account type</th><th>Length</th><th>Characters</th><th>Note</th></tr></thead>
+        <tbody><tr><td>Community, shopping</td><td><strong>12+ chars</strong></td><td>Letters, digits, symbols</td><td>Fine for a year or more if not breached</td></tr><tr><td>Email, cloud</td><td><strong>16+ chars</strong></td><td>Everything</td><td>Always pair with 2FA</td></tr><tr><td>Banking, government</td><td><strong>12+ chars</strong></td><td>Only symbols the site allows</td><td>Follow the site's rules, never reuse</td></tr><tr><td>Admin, server accounts</td><td><strong>20+ chars</strong></td><td>Everything, unique</td><td>Keep only in a password manager</td></tr></tbody>
+      </table>
+    </div>
+    <p class="hint">These are starting points, not rules. Longer, and unique per account, is what matters most.</p>
+    <p class="inline-cta"><a href="../index.html?preset=bank#tool">Try the bank / public preset <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+</section>
+
+
+<section class="section faq-section" id="faq">
+  <div class="wrap narrow">
+    <h2 class="section-title">Frequently asked questions</h2>
+    <div class="faq"><details class="faq-item"><summary>Is anything really sent to a server?</summary><div class="faq-a"><p>No. Passwords are generated with the browser's built-in crypto.getRandomValues() only, and this site has no code that sends your input or results anywhere. It is a set of static files served by GitHub Pages. You can confirm no network request fires on generation in your browser's developer tools.</p></div></details><details class="faq-item"><summary>Where are generated passwords stored?</summary><div class="faq-a"><p>Nowhere. The site uses no cookies and no localStorage, so results disappear when you reload. Save the ones you need in a password manager.</p></div></details><details class="faq-item"><summary>How long should a password be?</summary><div class="faq-a"><p>Longer for more important accounts: 12+ characters for ordinary sites, 16+ for email, banking and cloud accounts, 20+ for admin accounts. Adding length helps far more than adding character types.</p></div></details><details class="faq-item"><summary>A site rejects my symbols. Why?</summary><div class="faq-a"><p>Sites restrict which symbols they accept. Many Korean banks and government sites allow only !@#$%^&amp;*. Switch the allowed-symbol setting to the bank style and generate again.</p></div></details><details class="faq-item"><summary>How do I make a bank or government password?</summary><div class="faq-a"><p>Press the Bank / public preset: 12 characters, upper/lower/digit/symbol, symbols limited to !@#$%^&amp;*, ambiguous characters excluded. Rules differ by institution, so always follow the guidance shown on the sign-up page.</p></div></details><details class="faq-item"><summary>Are passphrases safer than random strings?</summary><div class="faq-a"><p>At equal length, a random string has more entropy. But people struggle to memorize random strings and end up reusing them. A passphrase of four or more words is easy to remember yet strong, and six to eight words is very strong. Pick whichever fits the site's rules.</p></div></details><details class="faq-item"><summary>Should I change my password regularly?</summary><div class="faq-a"><p>Forced periodic rotation of passwords with no sign of compromise is not recommended, and NIST guidance no longer advises it. Instead, check for breaches, change a password immediately if a breach is suspected, and use a different password for every account.</p></div></details><details class="faq-item"><summary>Does it work on a phone?</summary><div class="faq-a"><p>Yes. The layout adapts to small screens, and the copy button next to each result lets you paste it right away. You can also press and hold to copy manually.</p></div></details><details class="faq-item"><summary>Does it work offline?</summary><div class="faq-a"><p>Once the page has loaded, generation happens locally, so you can keep generating offline. Opening the page fresh still needs a connection.</p></div></details></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="13.5" width="27" height="16" rx="5" fill="url(#lg)"/><path d="M9.5 13V10.5a6.5 6.5 0 0 1 13 0V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="21" r="2.2" fill="#fff"/><path d="M16 22.6V26" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="2.5" y1="13.5" x2="29.5" y2="29.5" gradientUnits="userSpaceOnUse"><stop stop-color="#3f6bff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient></defs></svg></span>
+      <div>
+        <strong>Password Studio</strong>
+        <p>A password tool that matches each site's rules and runs entirely in your browser.</p>
+      </div>
+    </div>
+    <ul class="footer-links"><li><a href="index.html">Generator</a></li><li><a href="guide/index.html">Guides</a></li><li><a href="about.html">About</a></li><li><a href="privacy.html">Privacy</a></li></ul>
+    <p class="footer-note">© 2026 Password Studio · All copy and icons are original. This site offers general information, not legal or security advice.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=cb0a1148" defer></script>
+</body>
+</html>

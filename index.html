@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비밀번호 생성기 — 사이트 조건별 무작위 비밀번호 만들기 | 비밀번호 스튜디오</title>
+<meta name="description" content="길이 8~64자, 대소문자·숫자·특수문자 조합, 은행·공공기관용 특수문자 제한, 혼동 문자 제외, 기억하기 쉬운 패스프레이즈까지. 브라우저 안에서만 만드는 무료 비밀번호 생성기.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ydnhayla.github.io/pw-studio/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="비밀번호 스튜디오">
+<meta property="og:title" content="비밀번호 생성기 — 사이트 조건별 무작위 비밀번호 만들기 | 비밀번호 스튜디오">
+<meta property="og:description" content="길이 8~64자, 대소문자·숫자·특수문자 조합, 은행·공공기관용 특수문자 제한, 혼동 문자 제외, 기억하기 쉬운 패스프레이즈까지. 브라우저 안에서만 만드는 무료 비밀번호 생성기.">
+<meta property="og:url" content="https://ydnhayla.github.io/pw-studio/index.html">
+<meta property="og:image" content="https://ydnhayla.github.io/pw-studio/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="비밀번호 생성기 — 사이트 조건별 무작위 비밀번호 만들기 | 비밀번호 스튜디오">
+<meta name="twitter:description" content="길이 8~64자, 대소문자·숫자·특수문자 조합, 은행·공공기관용 특수문자 제한, 혼동 문자 제외, 기억하기 쉬운 패스프레이즈까지. 브라우저 안에서만 만드는 무료 비밀번호 생성기.">
+<meta name="twitter:image" content="https://ydnhayla.github.io/pw-studio/assets/img/og.png">
+<meta name="theme-color" content="#1b2a5b">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=cb0a1148">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "비밀번호 스튜디오", "url": "https://ydnhayla.github.io/pw-studio/index.html", "description": "길이 8~64자, 대소문자·숫자·특수문자 조합, 은행·공공기관용 특수문자 제한, 혼동 문자 제외, 기억하기 쉬운 패스프레이즈까지. 브라우저 안에서만 만드는 무료 비밀번호 생성기.", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript and Web Crypto API", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "featureList": ["Password length 8 to 64", "Upper, lower, digit and symbol selection", "Restricted symbol sets for bank and government sites", "Ambiguous character exclusion", "Word passphrases", "Entropy-based strength meter", "One-click copy"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "정말 서버로 전송되지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 이 사이트의 비밀번호 생성은 브라우저에 내장된 crypto.getRandomValues()만 사용하며, 입력값이나 생성 결과를 서버로 보내는 코드가 없습니다. 사이트는 정적 파일만 제공하는 GitHub Pages에서 동작합니다. 브라우저 개발자 도구의 네트워크 탭에서도 생성 시 외부 요청이 발생하지 않는 것을 확인할 수 있습니다."}}, {"@type": "Question", "name": "생성한 비밀번호가 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "어디에도 저장되지 않습니다. 쿠키와 localStorage를 사용하지 않으므로 페이지를 새로 고치면 결과가 사라집니다. 필요한 비밀번호는 비밀번호 관리자에 저장하세요."}}, {"@type": "Question", "name": "비밀번호 길이는 얼마가 적당한가요?", "acceptedAnswer": {"@type": "Answer", "text": "중요한 계정일수록 길게 잡으세요. 일반 사이트는 12자 이상, 이메일·금융·클라우드 계정은 16자 이상, 관리자 계정은 20자 이상을 권합니다. 문자 종류를 늘리는 것보다 길이를 늘리는 편이 안전성에 더 크게 기여합니다."}}, {"@type": "Question", "name": "특수문자를 넣었는데 가입이 안 된다고 합니다.", "acceptedAnswer": {"@type": "Answer", "text": "사이트가 허용하는 특수문자가 따로 있기 때문입니다. 국내 은행·공공기관은 !@#$%^&* 정도만 허용하는 경우가 많습니다. 특수문자 허용 범위를 '은행·공공기관형'으로 바꾸고 다시 생성해 보세요."}}, {"@type": "Question", "name": "은행이나 공공기관용 비밀번호는 어떻게 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "빠른 프리셋에서 '은행·공공기관'을 누르면 길이 12자, 대소문자·숫자·특수문자 포함, 특수문자는 !@#$%^&*만 사용, 혼동 문자 제외 설정이 한 번에 적용됩니다. 기관마다 규칙이 다를 수 있으니 가입 화면의 안내를 우선 확인하세요."}}, {"@type": "Question", "name": "패스프레이즈가 무작위 비밀번호보다 안전한가요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 길이라면 무작위 문자열의 엔트로피가 더 높습니다. 다만 사람은 무작위 문자열을 잘 외우지 못해 재사용하기 쉽습니다. 단어 4개 이상으로 만든 패스프레이즈는 외우기 쉬우면서도 충분히 강력한 경우가 많고, 단어를 6~8개로 늘리면 매우 안전합니다. 두 방식 모두 사이트 규칙에 맞는 쪽을 고르면 됩니다."}}, {"@type": "Question", "name": "비밀번호를 주기적으로 바꿔야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "유출이 확인되지 않은 비밀번호를 일정 주기로 강제 변경하는 것은 권장되지 않습니다. 미국 NIST 지침도 정기적 변경 강제를 권고하지 않습니다. 대신 유출 여부를 확인하고, 유출이 의심되면 즉시 바꾸며, 계정마다 다른 비밀번호를 쓰는 것이 중요합니다."}}, {"@type": "Question", "name": "모바일에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 화면 크기에 맞춰 동작하며, 생성 결과 옆의 복사 버튼으로 바로 붙여넣을 수 있습니다. 휴대폰 브라우저에서는 길게 눌러 직접 복사하는 방법도 됩니다."}}, {"@type": "Question", "name": "인터넷이 끊겨도 동작하나요?", "acceptedAnswer": {"@type": "Answer", "text": "한 번 페이지를 불러온 뒤에는 난수 생성이 브라우저 안에서 이루어지므로 오프라인에서도 다시 만들 수 있습니다. 다만 페이지를 새로 열려면 인터넷이 필요합니다."}}]}]</script>
+</head>
+<body class="page-index">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="비밀번호 스튜디오">
+      <span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="13.5" width="27" height="16" rx="5" fill="url(#lg)"/><path d="M9.5 13V10.5a6.5 6.5 0 0 1 13 0V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="21" r="2.2" fill="#fff"/><path d="M16 22.6V26" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="2.5" y1="13.5" x2="29.5" y2="29.5" gradientUnits="userSpaceOnUse"><stop stop-color="#3f6bff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient></defs></svg></span>
+      <span class="brand-text"><strong>비밀번호 스튜디오</strong><small>조건별 비밀번호 생성기</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴"><a class="nav-link is-active" href="index.html">생성기</a><a class="nav-link" href="guide/index.html">보안 가이드</a><a class="nav-link" href="about.html">소개</a><a class="nav-link" href="privacy.html">개인정보</a></nav>
+    <a class="lang-switch" href="en/index.html" hreflang="en" aria-label="View this page in English">EN</a>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M12 2.8l7.5 3v6.4c0 4.6-3.1 7.9-7.5 9.2-4.4-1.3-7.5-4.6-7.5-9.2V5.8l7.5-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 12.2l2.4 2.4 4.4-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> 100% 브라우저 생성 · 서버 전송 없음</p>
+    <h1>사이트마다 다른 비밀번호 규칙,<br>조건만 고르면 바로</h1>
+    <p class="lede">길이 8~64자, 대소문자·숫자·특수문자 조합, 은행·공공기관용 특수문자 제한, 혼동 문자 제외, 발음하기 쉬운 패스프레이즈까지. 만든 비밀번호는 브라우저 안에서만 존재하고 어디에도 저장되지 않습니다.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="#tool">비밀번호 만들기</a>
+      <a class="btn btn-ghost btn-lg" href="guide/index.html">보안 가이드 읽기 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <ul class="hero-facts">
+      <li><strong>8–64자</strong><span>길이 조절</span></li>
+      <li><strong>crypto</strong><span>난수 사용</span></li>
+      <li><strong>0</strong><span>서버 저장</span></li>
+    </ul>
+  </div>
+</section>
+<section class="section promises">
+  <div class="wrap"><ul class="promise-list"><li class="promise"><span class="promise-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15.6" r="1.5" fill="currentColor"/></svg></span><div><h3>서버 전송 없음</h3><p>생성 코드는 전부 브라우저에서 실행됩니다. 비밀번호가 네트워크로 나가는 경로가 없습니다.</p></div></li><li class="promise"><span class="promise-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l8.5 8.5M16.5 16.5l2-2M14.5 14.5l2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><h3>저장·기록 없음</h3><p>쿠키도, 데이터베이스도, 로그도 없습니다. 새로 고치면 결과는 사라집니다.</p></div></li><li class="promise"><span class="promise-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" fill="currentColor"/></svg></span><div><h3>규칙에 맞춰 생성</h3><p>사이트가 특수문자를 제한하거나 자릿수를 제한해도 조건을 바꿔 바로 맞출 수 있습니다.</p></div></li></ul></div>
+</section>
+
+
+<section class="tool-section" id="tool">
+  <div class="wrap">
+    <div class="tool-card">
+      <div class="tool-tabs" role="tablist" aria-label="비밀번호 생성 방식">
+        <button class="tool-tab is-active" role="tab" aria-selected="true" aria-controls="panel-random" id="tab-random" data-mode="random">무작위 비밀번호</button>
+        <button class="tool-tab" role="tab" aria-selected="false" aria-controls="panel-phrase" id="tab-phrase" data-mode="phrase">기억하기 쉬운 패스프레이즈</button>
+        <button class="tool-tab" role="tab" aria-selected="false" aria-controls="panel-syllable" id="tab-syllable" data-mode="syllable">발음 가능한 암호</button>
+      </div>
+      <div class="tool-grid">
+        <div class="tool-controls">
+
+          <div id="panel-random" class="panel is-active" role="tabpanel" aria-labelledby="tab-random">
+            <div class="field">
+              <div class="field-head">
+                <label for="len">비밀번호 길이</label>
+                <output id="len-out" for="len">16자</output>
+              </div>
+              <input type="range" id="len" min="8" max="64" step="1" value="16">
+              <div class="range-scale"><span>8</span><span>32</span><span>64</span></div>
+            </div>
+
+            <fieldset class="field">
+              <legend>사용할 문자</legend>
+              <div class="checks checks-2">
+                <label class="check"><input type="checkbox" id="use-upper" checked><span>대문자 <code>A–Z</code></span></label>
+                <label class="check"><input type="checkbox" id="use-lower" checked><span>소문자 <code>a–z</code></span></label>
+                <label class="check"><input type="checkbox" id="use-digit" checked><span>숫자 <code>0–9</code></span></label>
+                <label class="check"><input type="checkbox" id="use-symbol" checked><span>특수문자</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="sym-preset">특수문자 허용 범위</label>
+              <select id="sym-preset"><option value="full">전체 ASCII 특수문자 32종</option><option value="bank">은행·공공기관형 — !@#$%^&amp;*</option><option value="common">자주 쓰는 16종 — !@#$%^&amp;*()-_=+</option><option value="custom">직접 입력</option></select>
+              <input type="text" id="sym-custom" class="text-input" autocomplete="off" spellcheck="false" placeholder="허용되는 특수문자를 입력하세요 (예: !@#$%^&*)" hidden>
+              <p class="hint" id="sym-preview"></p>
+            </div>
+
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="require-each" checked><span>각 유형을 최소 1자씩 포함</span></label>
+              <label class="check"><input type="checkbox" id="no-ambiguous" checked><span>혼동 문자 제외 <code>0 O o 1 I l |</code></span></label>
+              <label class="check"><input type="checkbox" id="no-repeat"><span>같은 문자가 연속으로 나오지 않게</span></label>
+            </div>
+
+            <div class="field">
+              <span class="field-label">빠른 프리셋</span>
+              <div class="chips"><button type="button" class="chip" data-preset="bank">은행·공공기관</button><button type="button" class="chip" data-preset="alnum">영문+숫자만</button><button type="button" class="chip" data-preset="short16">16자 제한 사이트</button><button type="button" class="chip" data-preset="noambig">혼동 문자 제외</button><button type="button" class="chip" data-preset="admin">관리자용 20자</button></div>
+            </div>
+          </div>
+
+          <div id="panel-phrase" class="panel" role="tabpanel" aria-labelledby="tab-phrase" hidden>
+            <div class="field">
+              <div class="field-head">
+                <label for="words">단어 수</label>
+                <output id="words-out" for="words">6개</output>
+              </div>
+              <input type="range" id="words" min="3" max="8" step="1" value="6">
+              <div class="range-scale"><span>3</span><span>5</span><span>8</span></div>
+            </div>
+            <div class="field">
+              <label for="sep">단어 구분자</label>
+              <select id="sep"><option value="dash">하이픈 (-)</option><option value="dot">마침표 (.)</option><option value="underscore">밑줄 (_)</option><option value="space">공백</option><option value="none">없음 (붙여 쓰기)</option><option value="digit">숫자로 구분</option></select>
+            </div>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="phrase-cap" checked><span>첫 글자만 대문자로</span></label>
+              <label class="check"><input type="checkbox" id="phrase-digit" checked><span>숫자 하나 추가</span></label>
+              <label class="check"><input type="checkbox" id="phrase-symbol"><span>특수문자 하나 추가</span></label>
+            </div>
+            <p class="hint">짧고 흔한 단어를 외우기 쉬운 순서로 이어 붙입니다. 단어 수가 많을수록 훨씬 안전합니다.</p>
+          </div>
+
+          <div id="panel-syllable" class="panel" role="tabpanel" aria-labelledby="tab-syllable" hidden>
+            <div class="field">
+              <div class="field-head">
+                <label for="syl">음절 수</label>
+                <output id="syl-out" for="syl">4음절</output>
+              </div>
+              <input type="range" id="syl" min="3" max="7" step="1" value="4">
+              <div class="range-scale"><span>3</span><span>5</span><span>7</span></div>
+            </div>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="syl-cap" checked><span>첫 글자만 대문자로</span></label>
+              <label class="check"><input type="checkbox" id="syl-digit" checked><span>숫자 하나 추가</span></label>
+              <label class="check"><input type="checkbox" id="syl-symbol"><span>특수문자 하나 추가</span></label>
+            </div>
+            <p class="hint">자음+모음으로 이루어진 발음하기 쉬운 음절을 이어 붙입니다. 전화로 불러 주기도 쉽습니다.</p>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="btn-generate">비밀번호 만들기</button>
+          <p class="hint err" id="tool-error" role="alert" hidden></p>
+        </div>
+
+        <div class="tool-output">
+          <div class="output-head">
+            <div>
+              <h2>생성 결과</h2>
+              <p class="hint">브라우저에서만 생성되며 서버로 전송되지 않습니다.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-regen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M20 5v6h-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>다시 만들기</button>
+          </div>
+
+          <ul class="pw-list" id="pw-list" aria-live="polite"></ul>
+
+          <div class="strength" id="strength">
+            <div class="strength-top">
+              <span>강도</span>
+              <strong id="strength-label">—</strong>
+            </div>
+            <div class="strength-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="강도"><span id="strength-fill"></span></div>
+            <p class="hint" id="strength-meta"></p>
+          </div>
+
+          <div class="checks-result">
+            <h3>조건 충족 확인</h3>
+            <ul id="check-list"></ul>
+          </div>
+
+          <button type="button" class="btn btn-ghost btn-block" id="btn-copy-all">5개 모두 복사</button>
+        </div>
+      </div>
+    </div>
+    <p class="tool-foot"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.15" fill="currentColor"/></svg> 비밀번호는 이 화면을 떠나지 않습니다. 입력값을 서버로 보내는 코드가 이 사이트에는 없습니다.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">먼저 읽어 두면 좋은 글</h2>
+    <div class="guide-grid">
+      <a class="guide-card" href="guide/password-basics.html">
+        <span class="card-kicker">기준 잡기</span>
+        <h3>안전한 비밀번호 기준</h3>
+        <p>길이·문자 조합·변경 주기를 근거와 함께 정리했습니다. 어떤 계정에 몇 자가 필요한지 표로 확인하세요.</p>
+        <span class="card-link">읽기 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="guide-card" href="guide/symbol-errors.html">
+        <span class="card-kicker">오류 해결</span>
+        <h3>사이트별 특수문자 오류 해결법</h3>
+        <p>&quot;사용할 수 없는 문자&quot; 오류의 원인과 사이트 유형별 대응 순서, 바로 쓰는 프리셋 링크.</p>
+        <span class="card-link">읽기 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="guide-card" href="guide/passkey-manager.html">
+        <span class="card-kicker">더 안전하게</span>
+        <h3>패스키·비밀번호 관리자 활용 팁</h3>
+        <p>비밀번호를 외우지 않아도 되는 시대의 로그인 관리법과 복구 수단 준비.</p>
+        <span class="card-link">읽기 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a></div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <h2 class="section-title">이렇게 사용하세요</h2>
+    <ol class="steps"><li class="step"><span class="step-num">01</span><h3>규칙 확인</h3><p>가입 화면에 적힌 길이와 특수문자 조건을 확인합니다.</p></li><li class="step"><span class="step-num">02</span><h3>조건 선택</h3><p>길이, 문자 종류, 특수문자 범위, 혼동 문자 제외를 고릅니다.</p></li><li class="step"><span class="step-num">03</span><h3>복사해서 사용</h3><p>마음에 드는 후보를 복사해 붙여넣고 비밀번호 관리자에 저장합니다.</p></li></ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <h2 class="section-title">계정 유형별 권장 길이</h2>
+    <div class="table-wrap">
+      <table class="rec-table">
+        <thead><tr><th>계정 유형</th><th>권장 길이</th><th>문자 구성</th><th>참고</th></tr></thead>
+        <tbody><tr><td>일반 커뮤니티·쇼핑몰</td><td><strong>12자 이상</strong></td><td>영문·숫자·특수문자</td><td>1년 이상 사용해도 무방(유출 없을 때)</td></tr><tr><td>이메일·클라우드</td><td><strong>16자 이상</strong></td><td>모두 사용</td><td>2단계 인증 필수 병행</td></tr><tr><td>금융·공공기관</td><td><strong>12자 이상</strong></td><td>사이트 허용 문자만</td><td>사이트 규칙 우선, 재사용 금지</td></tr><tr><td>관리자·서버 계정</td><td><strong>20자 이상</strong></td><td>모두 + 관리자 전용</td><td>비밀번호 관리자에만 보관</td></tr></tbody>
+      </table>
+    </div>
+    <p class="hint">길이는 절대적인 법칙이 아니라 출발점입니다. 가능하면 더 길게, 계정마다 다르게 쓰는 것이 가장 중요합니다.</p>
+    <p class="inline-cta"><a href="index.html?preset=bank#tool">은행·공공기관 프리셋으로 바로 만들기 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+</section>
+
+
+<section class="section faq-section" id="faq">
+  <div class="wrap narrow">
+    <h2 class="section-title">자주 묻는 질문</h2>
+    <div class="faq"><details class="faq-item"><summary>정말 서버로 전송되지 않나요?</summary><div class="faq-a"><p>네. 이 사이트의 비밀번호 생성은 브라우저에 내장된 crypto.getRandomValues()만 사용하며, 입력값이나 생성 결과를 서버로 보내는 코드가 없습니다. 사이트는 정적 파일만 제공하는 GitHub Pages에서 동작합니다. 브라우저 개발자 도구의 네트워크 탭에서도 생성 시 외부 요청이 발생하지 않는 것을 확인할 수 있습니다.</p></div></details><details class="faq-item"><summary>생성한 비밀번호가 어디에 저장되나요?</summary><div class="faq-a"><p>어디에도 저장되지 않습니다. 쿠키와 localStorage를 사용하지 않으므로 페이지를 새로 고치면 결과가 사라집니다. 필요한 비밀번호는 비밀번호 관리자에 저장하세요.</p></div></details><details class="faq-item"><summary>비밀번호 길이는 얼마가 적당한가요?</summary><div class="faq-a"><p>중요한 계정일수록 길게 잡으세요. 일반 사이트는 12자 이상, 이메일·금융·클라우드 계정은 16자 이상, 관리자 계정은 20자 이상을 권합니다. 문자 종류를 늘리는 것보다 길이를 늘리는 편이 안전성에 더 크게 기여합니다.</p></div></details><details class="faq-item"><summary>특수문자를 넣었는데 가입이 안 된다고 합니다.</summary><div class="faq-a"><p>사이트가 허용하는 특수문자가 따로 있기 때문입니다. 국내 은행·공공기관은 !@#$%^&amp;* 정도만 허용하는 경우가 많습니다. 특수문자 허용 범위를 '은행·공공기관형'으로 바꾸고 다시 생성해 보세요.</p></div></details><details class="faq-item"><summary>은행이나 공공기관용 비밀번호는 어떻게 만드나요?</summary><div class="faq-a"><p>빠른 프리셋에서 '은행·공공기관'을 누르면 길이 12자, 대소문자·숫자·특수문자 포함, 특수문자는 !@#$%^&amp;*만 사용, 혼동 문자 제외 설정이 한 번에 적용됩니다. 기관마다 규칙이 다를 수 있으니 가입 화면의 안내를 우선 확인하세요.</p></div></details><details class="faq-item"><summary>패스프레이즈가 무작위 비밀번호보다 안전한가요?</summary><div class="faq-a"><p>같은 길이라면 무작위 문자열의 엔트로피가 더 높습니다. 다만 사람은 무작위 문자열을 잘 외우지 못해 재사용하기 쉽습니다. 단어 4개 이상으로 만든 패스프레이즈는 외우기 쉬우면서도 충분히 강력한 경우가 많고, 단어를 6~8개로 늘리면 매우 안전합니다. 두 방식 모두 사이트 규칙에 맞는 쪽을 고르면 됩니다.</p></div></details><details class="faq-item"><summary>비밀번호를 주기적으로 바꿔야 하나요?</summary><div class="faq-a"><p>유출이 확인되지 않은 비밀번호를 일정 주기로 강제 변경하는 것은 권장되지 않습니다. 미국 NIST 지침도 정기적 변경 강제를 권고하지 않습니다. 대신 유출 여부를 확인하고, 유출이 의심되면 즉시 바꾸며, 계정마다 다른 비밀번호를 쓰는 것이 중요합니다.</p></div></details><details class="faq-item"><summary>모바일에서도 쓸 수 있나요?</summary><div class="faq-a"><p>네. 화면 크기에 맞춰 동작하며, 생성 결과 옆의 복사 버튼으로 바로 붙여넣을 수 있습니다. 휴대폰 브라우저에서는 길게 눌러 직접 복사하는 방법도 됩니다.</p></div></details><details class="faq-item"><summary>인터넷이 끊겨도 동작하나요?</summary><div class="faq-a"><p>한 번 페이지를 불러온 뒤에는 난수 생성이 브라우저 안에서 이루어지므로 오프라인에서도 다시 만들 수 있습니다. 다만 페이지를 새로 열려면 인터넷이 필요합니다.</p></div></details></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="13.5" width="27" height="16" rx="5" fill="url(#lg)"/><path d="M9.5 13V10.5a6.5 6.5 0 0 1 13 0V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="21" r="2.2" fill="#fff"/><path d="M16 22.6V26" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="2.5" y1="13.5" x2="29.5" y2="29.5" gradientUnits="userSpaceOnUse"><stop stop-color="#3f6bff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient></defs></svg></span>
+      <div>
+        <strong>비밀번호 스튜디오</strong>
+        <p>사이트마다 다른 비밀번호 규칙에 맞춰, 브라우저 안에서만 만드는 비밀번호 도구.</p>
+      </div>
+    </div>
+    <ul class="footer-links"><li><a href="index.html">생성기</a></li><li><a href="guide/index.html">보안 가이드</a></li><li><a href="about.html">소개</a></li><li><a href="privacy.html">개인정보</a></li></ul>
+    <p class="footer-note">© 2026 비밀번호 스튜디오 · 모든 문구와 아이콘은 직접 제작했습니다. 이 사이트는 법률·보안 자문이 아닌 일반 정보를 제공합니다.</p>
+  </div>
+</footer>
+<script src="assets/js/app.js?v=cb0a1148" defer></script>
+</body>
+</html>

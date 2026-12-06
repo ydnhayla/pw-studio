@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passkeys and Password Managers — Practical Tips | Password Studio</title>
+<meta name="description" content="How passkeys (WebAuthn) work, how to set up and back them up, how to choose a password manager, and how to handle 2FA and recovery codes.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ydnhayla.github.io/pw-studio/en/guide/passkey-manager.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Password Studio">
+<meta property="og:title" content="Passkeys and Password Managers — Practical Tips | Password Studio">
+<meta property="og:description" content="How passkeys (WebAuthn) work, how to set up and back them up, how to choose a password manager, and how to handle 2FA and recovery codes.">
+<meta property="og:url" content="https://ydnhayla.github.io/pw-studio/en/guide/passkey-manager.html">
+<meta property="og:image" content="https://ydnhayla.github.io/pw-studio/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Passkeys and Password Managers — Practical Tips | Password Studio">
+<meta name="twitter:description" content="How passkeys (WebAuthn) work, how to set up and back them up, how to choose a password manager, and how to handle 2FA and recovery codes.">
+<meta name="twitter:image" content="https://ydnhayla.github.io/pw-studio/assets/img/og.png">
+<meta name="theme-color" content="#1b2a5b">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css?v=cb0a1148">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Passkeys and Password Managers — Practical Tips", "description": "How passkeys (WebAuthn) work, how to set up and back them up, how to choose a password manager, and how to handle 2FA and recovery codes.", "inLanguage": "en", "url": "https://ydnhayla.github.io/pw-studio/en/guide/passkey-manager.html", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "Password Studio", "url": "https://ydnhayla.github.io/pw-studio/"}, "publisher": {"@type": "Organization", "name": "Password Studio", "url": "https://ydnhayla.github.io/pw-studio/"}, "mainEntityOfPage": "https://ydnhayla.github.io/pw-studio/en/guide/passkey-manager.html"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Generator", "item": "https://ydnhayla.github.io/pw-studio/en/index.html"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ydnhayla.github.io/pw-studio/en/guide/index.html"}, {"@type": "ListItem", "position": 3, "name": "Passkeys and Password Managers", "item": "https://ydnhayla.github.io/pw-studio/en/guide/passkey-manager.html"}]}]</script>
+</head>
+<body class="page-passkey">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Password Studio">
+      <span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="13.5" width="27" height="16" rx="5" fill="url(#lg)"/><path d="M9.5 13V10.5a6.5 6.5 0 0 1 13 0V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="21" r="2.2" fill="#fff"/><path d="M16 22.6V26" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="2.5" y1="13.5" x2="29.5" y2="29.5" gradientUnits="userSpaceOnUse"><stop stop-color="#3f6bff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient></defs></svg></span>
+      <span class="brand-text"><strong>Password Studio</strong><small>Password generator</small></span>
+    </a>
+    <nav class="nav" aria-label="Main menu"><a class="nav-link" href="../index.html">Generator</a><a class="nav-link is-active" href="index.html">Guides</a><a class="nav-link" href="../about.html">About</a><a class="nav-link" href="../privacy.html">Privacy</a></nav>
+    <a class="lang-switch" href="../../guide/passkey-manager.html" hreflang="ko" aria-label="한국어로 보기">한국어</a>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow">Security guide · Next step</p>
+    <h1>Passkeys and password managers:<br>logging in without memorising</h1>
+    <p class="lede">Sometimes using fewer passwords is safer than making better ones. A practical guide to passkeys and managers.</p>
+    <p class="article-meta">7 minute read · Last reviewed 2026-12-06</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap article">
+    <aside class="keybox"><p class="keybox-title">The short version</p><ul><li>Passkeys use <strong>public keys</strong>, so a breach leaves nothing usable for login.</li><li>They resist phishing and need no memorising. Start with the sites that support them.</li><li>Even with passkeys, prepare <strong>two recovery paths</strong>.</li><li>For sites without passkeys, use a <strong>password manager plus 2FA</strong>.</li></ul></aside>
+    <nav class="toc" aria-label="목차"><p class="toc-title">목차</p><ol><li><a href="#what">What passkeys are</a></li><li><a href="#benefit">Why they are safer</a></li><li><a href="#setup">Setting up</a></li><li><a href="#backup">Backup and recovery</a></li><li><a href="#manager">Choosing a manager</a></li><li><a href="#twofactor">Second factors</a></li><li><a href="#migrate">Today's clean-up</a></li></ol></nav>
+
+    <h2 id="what">1. What a passkey is</h2>
+    <p>A passkey replaces a password with <strong>public-key cryptography</strong>. When you register, your device creates a key pair and only the public key is stored by the service. To sign in, the device signs a challenge with the private key and the service verifies it. The private key never leaves your device, so a breach of the service leaves nothing usable for logging in.</p>
+    <p>Passkeys follow the open <strong>FIDO2 / WebAuthn</strong> standards. iCloud Keychain on iPhone, Google Password Manager on Android, Windows Hello and hardware security keys all implement the same standard.</p>
+
+    <h2 id="benefit">2. Why they are safer</h2>
+    <ul class="bullets">
+      <li><strong>Phishing resistant.</strong> A passkey is bound to the service's domain, so a look-alike site cannot produce a valid signature.</li>
+      <li><strong>Nothing reusable if leaked.</strong> The server holds only a public key.</li>
+      <li><strong>Nothing to memorise.</strong> The root causes of reuse and weak passwords disappear.</li>
+      <li><strong>Close to built-in 2FA.</strong> Unlocking the device (biometrics or PIN) is part of the flow.</li>
+    </ul>
+    <p>Not every site supports them yet, so in practice you run both for a while.</p>
+
+    <h2 id="setup">3. How to set one up</h2>
+    <ol class="steps-list">
+      <li>Find "Add a passkey" in the service's security settings, usually under sign-in or security.</li>
+      <li>Unlock your device (face, fingerprint, PIN).</li>
+      <li>Choose where to store it: iCloud Keychain, Google Password Manager, or a hardware key.</li>
+      <li>Register a passkey on a <strong>second device</strong> for the same account, so losing one does not lock you out.</li>
+      <li>Keep the password. Some services still allow password sign-in, and it is your recovery route.</li>
+    </ol>
+
+    <h2 id="backup">4. Preparing for loss</h2>
+    <p>Many passkeys sync, but hardware keys do not. Whatever you choose, set up <strong>at least two recovery paths</strong>.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Situation</th><th>Risk</th><th>Preparation</th></tr></thead><tbody><tr><td>Phone lost</td><td>Synced passkeys can be restored on a new device</td><td>Secure the cloud account with 2FA and keep the recovery key</td></tr><tr><td>Device upgrade</td><td>Passkeys may not carry over</td><td>Register the new device, then revoke the old one</td></tr><tr><td>Cloud account locked</td><td>Synced passkeys unreachable</td><td>Keep a hardware key as a second factor</td></tr><tr><td>Hardware key lost</td><td>That key cannot sign in</td><td>Store a spare key somewhere else</td></tr></tbody></table></div>
+
+    <h2 id="manager">5. Choosing a password manager</h2>
+    <p>Sites without passkeys still need passwords, which makes a manager close to essential.</p>
+    <ul class="bullets">
+      <li><strong>Encryption</strong> — end-to-end (zero-knowledge). The operator must not be able to read your vault.</li>
+      <li><strong>Recovery</strong> — a recovery key or emergency contact for a forgotten master password.</li>
+      <li><strong>Sync and offline use</strong> — works on phone and desktop, and opens without a connection.</li>
+      <li><strong>2FA for the vault itself</strong> — you must be able to protect the manager account with a second factor.</li>
+      <li><strong>Export</strong> — a standard export format so you can leave.</li>
+      <li><strong>Price and track record</strong> — free tier, paid price, audit history, years in operation.</li>
+    </ul>
+    <p>Common options include Bitwarden, 1Password, KeePassXC, iCloud Keychain and Google Password Manager. This site has no affiliate relationship with any of them and endorses none. Compare them yourself.</p>
+
+    <h2 id="twofactor">6. Choosing a second factor</h2>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Method</th><th>Security</th><th>Convenience</th><th>Watch out</th></tr></thead><tbody><tr><td>Passkey</td><td>Very high (phishing resistant)</td><td>High</td><td>Still limited support</td></tr><tr><td>Hardware key</td><td>Very high</td><td>Medium</td><td>Keep a spare</td></tr><tr><td>Authenticator app (TOTP)</td><td>High</td><td>Medium</td><td>Clock sync, backup codes</td></tr><tr><td>SMS</td><td>Medium</td><td>High</td><td>SIM swapping and number theft</td></tr><tr><td>Email code</td><td>Low</td><td>High</td><td>Falls with your email</td></tr></tbody></table></div>
+
+    <h2 id="migrate">7. What you can do today</h2>
+    <ul class="checklist">
+      <li>Add a passkey or 2FA to your email account.</li>
+      <li>Pick and install one password manager.</li>
+      <li>Move five important accounts into it and give each a different password.</li>
+      <li>Print or store your 2FA recovery codes offline.</li>
+      <li>Add a second device to accounts with passkeys.</li>
+      <li>Turn on breach alerts and check again in three months.</li>
+    </ul>
+    <p class="inline-cta"><a class="btn btn-primary" href="../../index.html#tool">Generate a new password <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+
+    
+<section class="article-section faq-inline">
+  <h2 id="passkey-faq">Frequently asked questions</h2>
+  <div class="faq"><details class="faq-item"><summary>Do passkeys replace passwords entirely?</summary><div class="faq-a"><p>On supporting sites, yes. But passwords are still needed during setup and recovery, and many sites still only accept passwords. Keep the password, stored in your manager.</p></div></details><details class="faq-item"><summary>If I lose my passkey, do I lose the account?</summary><div class="faq-a"><p>Most services offer multiple devices and recovery. Register a second device and keep recovery codes and you will not lose it. For hardware keys, keep a spare in another location.</p></div></details><details class="faq-item"><summary>Are free password managers safe?</summary><div class="faq-a"><p>Free does not mean insecure, but sync scope, 2FA support and export may differ from paid tiers. Check those. Whatever you use, make the master password long and unique.</p></div></details><details class="faq-item"><summary>Should I put everything in one manager?</summary><div class="faq-a"><p>One master password does become a single point of failure, which is why the vault needs 2FA, a 20+ character master password, and a recovery key stored offline.</p></div></details></div>
+</section>
+    
+<section class="article-section">
+  <h2>Read next</h2>
+  <ul class="related-list"><li><a href="password-basics.html">What makes a password safe <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="symbol-errors.html">Fixing site-specific symbol errors <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5L13 17.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+</section>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="2.5" y="13.5" width="27" height="16" rx="5" fill="url(#lg)"/><path d="M9.5 13V10.5a6.5 6.5 0 0 1 13 0V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="21" r="2.2" fill="#fff"/><path d="M16 22.6V26" stroke="#fff" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="lg" x1="2.5" y1="13.5" x2="29.5" y2="29.5" gradientUnits="userSpaceOnUse"><stop stop-color="#3f6bff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient></defs></svg></span>
+      <div>
+        <strong>Password Studio</strong>
+        <p>A password tool that matches each site's rules and runs entirely in your browser.</p>
+      </div>
+    </div>
+    <ul class="footer-links"><li><a href="../index.html">Generator</a></li><li><a href="index.html">Guides</a></li><li><a href="../about.html">About</a></li><li><a href="../privacy.html">Privacy</a></li></ul>
+    <p class="footer-note">© 2026 Password Studio · All copy and icons are original. This site offers general information, not legal or security advice.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=cb0a1148" defer></script>
+</body>
+</html>
