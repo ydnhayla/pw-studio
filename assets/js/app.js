@@ -83,8 +83,8 @@
     "bada haneul nara sarang gureum baram byeol haetsal norae maeum saebyeok mulsae gilbit").split(/\s+/);
 
   var CONS = "bcdfghjklmnprstvz".split("");
-  var VOWS = "aeiou".split("");
-  var CODAS = ["", "n", "r", "k", "m", "s"];
+  var VOWS = ["a", "e", "i", "o", "u", "ai", "au", "ea", "ou"];
+  var CODAS = ["", "n", "m"];
 
   /* ---------- cryptographic randomness ---------- */
   function randInt(n) {
